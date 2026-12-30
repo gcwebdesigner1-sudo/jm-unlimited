@@ -663,7 +663,7 @@ section{position:relative;scroll-margin-top:var(--navh)}
 .rv__av,.ba__handle,.ba__handle span{background:#c4181d;color:#fff}
 .step::after{background:#c4181d}
 .brand__logo{height:58px}.brand b{color:#d9d2d0}
-.hero__media{background-image:image-set(url(../img/d-wrap-2200.webp) 1x);background-position:50% 30%}
+.hero__media{background-image:image-set(url(../img/d-wrap-2400.webp) 1x);background-position:50% 30%}
 .hero__name{font-size:116px}.hero__mask--indent{margin-left:104px}
 .svc:nth-child(n){aspect-ratio:4/4.6}.svc-grid{grid-template-columns:repeat(4,1fr)}
 .svc h3{font-size:22px}.svc__spec{display:none}
