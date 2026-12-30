@@ -272,7 +272,8 @@
     const label = btn.innerHTML;
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      await new Promise(r => setTimeout(r, 500)); // demo: nothing is sent anywhere
+      if (!('')) await new Promise(r => setTimeout(r, 500)); // preview: nothing is sent
+      else { const res = await fetch('', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, _subject: form.dataset.subject + ': ' + data.name }) }); const out = await res.json(); if (!res.ok || String(out.success) !== 'true') throw new Error('mail'); }
       form.reset();
       if (onOk) onOk();
       else { note.classList.add('ok'); note.textContent = "This is a preview site, so nothing was sent. Call 719-217-9149 to reach J&M."; }
@@ -302,9 +303,21 @@
     const steps = $$('.est__step', est);
     const count = $('#estCount'), bar = $('#estBar'), back = $('#estBack');
     const answers = {};
+    const WHAT = { 'Kitchen': 'a kitchen remodel', 'Bathroom or shower': 'a bathroom or shower', 'Basement': 'finishing a basement', 'Deck or patio cover': 'a deck or patio cover', 'Addition or ADU': 'an addition or ADU', 'Shop or garage': 'a shop or garage' };
+    const WHEN = { 'As soon as possible': 'I would like to start as soon as possible.', 'In the next few months': 'I would like to start in the next few months.', 'Later on': 'I would like to start later on.', 'Just getting prices': 'I am just getting prices for now.' };
+    const text = () => {
+      const who = $('#estName').value.trim();
+      const m = `Hi Jesse${who ? ', this is ' + who : ''}. I would like a quote for ${WHAT[answers.service] || 'some work on my house'}${answers.town ? ' in ' + answers.town : ''}. ${WHEN[answers.timeline] || ''}`.trim();
+      $('#estMsg').textContent = m;
+      $('#estSms').href = 'sms:+17192179149?&body=' + encodeURIComponent(m);
+    };
+    $('#estName').addEventListener('input', text);
+    $('#estSms').addEventListener('click', () => track('estimate_text', {}));
+    $('#estMail').addEventListener('click', () => { est.classList.add('est--mail'); $('#estForm input').focus(); });
     let step = 1;
     const show = n => {
       step = n;
+      if (n === 4) text();
       steps.forEach(s => { s.hidden = +s.dataset.step !== n; });
       const done = n > 4;
       count.textContent = done ? 'Complete' : `Step ${n} of 4`;

@@ -145,3 +145,10 @@ blockquote{align-self:center;font-size:clamp(21px,2vw,28px);line-height:1.4;font
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
 .build{height:auto}.stage{position:relative}.lay--0,.lay--3>img,.line,.ticks{display:none}.lay--1{display:none}.lay--2{clip-path:none}.lay--2 .cap{display:none}.lay--3{visibility:visible;--in:1}.lay--3::after{background:linear-gradient(80deg,rgba(23,12,11,.93),rgba(23,12,11,.6) 50%,transparent)}
 .strip__s{position:static;height:auto;overflow-x:auto;padding:60px 0}.strip{height:auto!important}.strip__t{transform:none!important;height:640px}}
+
+/* computers email the quote, phones text it */
+.by-m{display:none}.mail{margin-top:18px}.mail label{display:block;font-weight:700;font-size:16px;margin-bottom:12px}.mail__r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mail input,.mail textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;font:500 18px Hanken,sans-serif;color:var(--ink);background:#fff;border:2px solid #fff;border-radius:6px;resize:vertical}.mail :is(input,textarea):focus-visible{outline:3px solid #ff6b62;outline-offset:2px}.mail .bad{border-color:#ff6b62;background:#ffe9e7}.mail .hp{position:absolute;left:-9999px;width:1px}
+.mail__n{margin-top:12px;font-size:17px;min-height:26px}
+.rwall{columns:3 340px;column-gap:28px;margin-top:44px}.rwall blockquote{break-inside:avoid;margin:0 0 28px;padding:28px;background:#fff;border-top:6px solid var(--red)}.rwall footer{margin-top:16px;font-weight:700}.rwall footer span{display:block;font-weight:500;font-size:16px}
+@media (hover:hover) and (pointer:fine){.by-t{display:none!important}form.by-m{display:block}span.by-m{display:inline}.phone{min-height:0;border-radius:10px}.bub{background:none;color:inherit;padding:0;margin:0;border-radius:0}.phone__h{text-align:left}.bub b{display:inline}}
