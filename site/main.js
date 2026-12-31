@@ -273,7 +273,7 @@
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
       if (!('')) await new Promise(r => setTimeout(r, 500)); // preview: nothing is sent
-      else { const res = await fetch('', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, _subject: form.dataset.subject + ': ' + data.name }) }); const out = await res.json(); if (!res.ok || String(out.success) !== 'true') throw new Error('mail'); }
+      else { const res = await fetch('', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, _subject: form.dataset.subject + ': ' + data.name }) }); const out = await res.json(); if (!res.ok || String(out.success) !== 'true') throw new Error('mail'); if (window.jmLead) jmLead(); }
       form.reset();
       if (onOk) onOk();
       else { note.classList.add('ok'); note.textContent = "This is a preview site, so nothing was sent. Call 719-217-9149 to reach J&M."; }
